@@ -1,0 +1,13 @@
+{
+  "name": "gorail",
+  "version": "2.0.0",
+  "description": "Indian Railways Live Tracking System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2"
+  }
+}

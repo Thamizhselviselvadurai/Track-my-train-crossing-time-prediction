@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailPredict | Intelligent Train Tracking</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <h1>Spot Your Train</h1>
+            </div>
+        </header>
+
+        <section class="search-container" id="searchSection">
+            <div class="search-box">
+                <div class="input-group">
+                    <label>From</label>
+                    <input type="text" id="fromInput" placeholder="Source (e.g. TPJ)">
+                </div>
+                <div class="input-group">
+                    <label>To</label>
+                    <input type="text" id="toInput" placeholder="Destination (e.g. MS)">
+                </div>
+                <button id="searchBtn">Find Trains</button>
+            </div>
+            <div id="searchResults" class="results-list hidden">
+                <h3>Available Trains</h3>
+                <div id="trainList"></div>
+            </div>
+        </section>
+
+        <main id="statusSection" class="hidden">
+            <div class="train-summary">
+                <h2 id="trainNameDisplay">Mangaluru Mail (12601)</h2>
+                <div class="status-label" id="liveStatusLabel">On Time</div>
+                <button id="backBtn" style="margin-top:10px; padding:4px 8px; font-size:12px; cursor:pointer;">Change
+                    Train</button>
+            </div>
+
+            <div id="alertBox" style="display:none; text-align: left; background: rgba(245, 80, 80, 0.1); color: #ff6b6b; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(245, 80, 80, 0.2);">
+                <strong style="margin-bottom: 5px; display: block;">Alerts & Notifications 🔔</strong>
+                <ul id="alertList" style="list-style-type: none; padding: 0; margin-top: 10px; font-size: 14px;"></ul>
+            </div>
+
+            <div id="trackingInfo" class="tracking-info"
+                style="background: rgba(255, 255, 255, 0.05); text-align: left; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <p style="margin-bottom: 5px;"><strong>Last Station:</strong> <span id="lastStationDisplay">--</span>
+                </p>
+                <p style="margin-bottom: 5px;"><strong>Next Station:</strong> <span id="nextStationDisplay">--</span>
+                </p>
+                <p style="margin-bottom: 5px;"><strong>ETA:</strong> <span id="etaDisplay">--</span></p>
+                <p style="margin-bottom: 5px;"><strong>Speed:</strong> <span id="speedDisplay">--</span></p>
+                <p style="margin-bottom: 5px;"><strong>Delay:</strong> <span id="delayDisplay">--</span></p>
+            </div>
+
+            <div id="crossingAlert" class="crossing-alert"
+                style="display:none; text-align: left; background: rgba(245, 158, 11, 0.1); color: #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(245, 158, 11, 0.2);">
+                <strong style="margin-bottom: 5px; display: block;">Crossing Alert ⚠️</strong>
+                <span id="crossingText">--</span>
+            </div>
+
+            <div class="timeline" id="stationTimeline">
+                <!-- Stations will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Spot Your Train. Simple Railway Information System.</p>
+    </footer>
+    </div>
+
+    <script type="module" src="src/js/app.js"></script>
+</body>
+
+</html>
